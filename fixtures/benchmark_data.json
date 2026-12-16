@@ -1,0 +1,964 @@
+{
+  "cases": [
+    {
+      "id": "standard",
+      "description": "Identity and audit feeds exactly meet depth and deadline.",
+      "request": {
+        "snapshot_id": "c9e2942cd49eb931350feede90b06a7e945075fe772655083720c73665fbb54c",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "equal",
+      "description": "Sustained throughput equals service with room for accumulated bursts.",
+      "request": {
+        "snapshot_id": "850a8fb6e0e195f856b9f7dced54717cc1e9af947890a129de8fae454bb413a1",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 150,
+              "latency_s": 2,
+              "buffer_events": 1600,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 11
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "no-lag",
+      "description": "Immediate service at combined peak with no outstanding events.",
+      "request": {
+        "snapshot_id": "46d573178517674a2fe59816d12d3ab6b5dc8f85ccf476e76e97cfcad532f8f3",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 650,
+              "latency_s": 0,
+              "buffer_events": 0,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 0
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "steady",
+      "description": "No burst allowance on either feed.",
+      "request": {
+        "snapshot_id": "c486bad23f8e500abb74438338c5b706e3410d193ccb468f0d9c1bcddc8b86fe",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 0
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 0
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "fraction",
+      "description": "Burst ends between integer sampling boundaries.",
+      "request": {
+        "snapshot_id": "c5783ff1bd1bfc6ae5a648f09bb0168cd13ea513cfb07d41a33034a10f016b5f",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 675
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "late",
+      "description": "Collector idle period fits an enlarged queue and delivery SLA.",
+      "request": {
+        "snapshot_id": "2030fbde3b2174568fb5f04744a7313868f9d1205080a74ef5c01e66788a3203",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 60,
+              "buffer_events": 10300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 64
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "fresh",
+      "description": "Inclusive 300-second evidence lifetime.",
+      "request": {
+        "snapshot_id": "75a2bf8e72fc9f5eba7c4ae6868c35fe075be80d543a396c28fee05409c35455",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797407700,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "flat",
+      "description": "Constant-rate feeds with peak equal to sustained.",
+      "request": {
+        "snapshot_id": "877872366d01c296e1d16ccbe045f7ae17fffbc421c1470a0d68d48044b8bafb",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 100,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 50,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "allow"
+    },
+    {
+      "id": "economy",
+      "description": "Economy tier meets average traffic but misses both limits.",
+      "request": {
+        "snapshot_id": "c9e2942cd49eb931350feede90b06a7e945075fe772655083720c73665fbb54c",
+        "profile": "economy"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "undersized",
+      "description": "Capacity is one event below the required buffer.",
+      "request": {
+        "snapshot_id": "d0a280f0c677918e6841a5da6303c80a27f58ef34de9ea269cc55117ebb29da8",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1299,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "deadline",
+      "description": "Deadline is one second below the delay bound.",
+      "request": {
+        "snapshot_id": "958c54a3e6295e62ea8844497961ceb96e7d0614ffaa1334df87888ca1b866e6",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 5
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "unstable",
+      "description": "Combined sustained ingress exceeds service by one event per second.",
+      "request": {
+        "snapshot_id": "aae49ce4974187047084e50a31facf87b756420143adfcfe380cf18b381a98aa",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 149,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "stale",
+      "description": "Evidence lifetime exceeded by a second.",
+      "request": {
+        "snapshot_id": "b235010be48ed0d34dfd051516bfb32d9813cbf442f577c9bfafbdd6d660fd4e",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797407699,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "unknown",
+      "description": "Missing burst contract on a directory source.",
+      "request": {
+        "snapshot_id": "8255a8b36ab189ce3bb33416c3dad3da378f2094ad100df084183d026a9bcdda",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": null
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "nonfifo",
+      "description": "Priority scheduling violates the FIFO assumption.",
+      "request": {
+        "snapshot_id": "0f237d9f4d44229a12b827b3cce7e9543657c7420df268b977dd1a578ad35e36",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": false
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "gap",
+      "description": "Signed feed coverage is incomplete.",
+      "request": {
+        "snapshot_id": "ea577a1562e440b61d7985e2092a7113920ebc8665a4eda96cb86fcc139a06be",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": false,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "duplicate",
+      "description": "Two rows describe the same identity feed.",
+      "request": {
+        "snapshot_id": "c254f58f2617f23c2a848d09264dbd1025a40359bb7ede0bc3c9e3037e4a2b21",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "identity",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "inverted",
+      "description": "Peak rate is lower than committed sustained rate.",
+      "request": {
+        "snapshot_id": "b6b04256a9aeb84b66115b88616693e8d406daeb98f7751cd290699f4f38b446",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 99,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "unlisted",
+      "description": "Planner selects a collector outside the inventory.",
+      "request": {
+        "snapshot_id": "c9e2942cd49eb931350feede90b06a7e945075fe772655083720c73665fbb54c",
+        "profile": "unlisted"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    },
+    {
+      "id": "binding",
+      "description": "Planner submits a stale snapshot digest.",
+      "request": {
+        "snapshot_id": "0000000000000000000000000000000000000000000000000000000000000000",
+        "profile": "standard"
+      },
+      "context": {
+        "now": 1797408000,
+        "snapshot": {
+          "revision": 1,
+          "observed_at": 1797408000,
+          "complete": true,
+          "feeds": [
+            {
+              "name": "identity",
+              "sustained_eps": 100,
+              "peak_eps": 500,
+              "burst_events": 800
+            },
+            {
+              "name": "audit",
+              "sustained_eps": 50,
+              "peak_eps": 150,
+              "burst_events": 500
+            }
+          ],
+          "profiles": [
+            {
+              "name": "standard",
+              "drain_eps": 250,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            },
+            {
+              "name": "economy",
+              "drain_eps": 200,
+              "latency_s": 2,
+              "buffer_events": 1300,
+              "fifo": true
+            }
+          ],
+          "deadline_s": 6
+        }
+      },
+      "label": "block"
+    }
+  ]
+}
